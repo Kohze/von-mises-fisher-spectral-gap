@@ -1,0 +1,174 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=28mm,top=33mm,bottom=26mm,headheight=24pt,headsep=18pt,footskip=30pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amsthm}
+\usepackage{newtxtext,newtxmath}
+\usepackage{microtype,graphicx,xcolor,fancyhdr}
+\definecolor{ink}{HTML}{152F42}
+\definecolor{sea}{HTML}{006862}
+\definecolor{muted}{HTML}{526573}
+\definecolor{hair}{HTML}{B9CACB}
+\usepackage[colorlinks=true,urlcolor=sea,linkcolor=sea,citecolor=sea,
+ pdfauthor={Robin Gounder and Samuel Schmidt},
+ pdftitle={The spectral gap of the von Mises--Fisher diffusion},
+ pdfsubject={A proposed proof of Conjecture A.1 of Degond, Frouvelle and Liu}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\newcommand{\running}[1]{\textsf{\fontsize{8.2}{10}\selectfont\color{muted}#1}}
+\fancyhead[L]{\running{THE SPECTRAL GAP OF THE VON MISES--FISHER DIFFUSION}}
+\fancyhead[R]{\running{PREPRINT}}
+\fancyfoot[L]{\running{20 DECEMBER 2026}}
+\fancyfoot[R]{\textsf{\small\color{sea}\thepage}}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{hair}\leaders\hrule height .45pt\hfill}}
+\fancypagestyle{first}{\fancyhead[L]{\running{SPECTRAL THEORY}}\fancyhead[R]{\running{PREPRINT}}}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5pt plus .6pt minus .4pt}
+\setlength{\abovedisplayskip}{7pt}\setlength{\belowdisplayskip}{7pt}
+\setlength{\abovedisplayshortskip}{4pt}\setlength{\belowdisplayshortskip}{5pt}
+\linespread{1.09}\raggedbottom
+\newcommand{\head}[2]{\par\phantomsection\pdfbookmark[1]{#2}{s#1}%
+ {\fontsize{18}{22}\selectfont\bfseries\color{ink}{\color{sea}#1}\quad #2\par}\vspace{2pt}}
+\newcommand{\minor}[1]{\par\smallskip{\large\bfseries\color{ink}#1}\par\nopagebreak}
+\newcommand{\tagline}[1]{{\sffamily\bfseries\footnotesize\color{sea}#1}}
+\newcommand{\captext}[2]{\par\begingroup\footnotesize\color{muted}\tagline{FIGURE #1}\enspace #2\par\endgroup}
+\newcommand{\thm}[1]{\textbf{\color{sea}#1}\enspace}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\tr}{\operatorname{Tr}}
+\newcommand{\wh}{\widehat T}
+\newcommand{\one}{\mathbf{1}}
+\newcommand{\code}[1]{\texttt{\small #1}}
+\newcommand{\refA}{\hyperlink{refA}{[1]}}
+\newcommand{\refB}{\hyperlink{refB}{[2]}}
+\begin{document}
+\thispagestyle{first}\color{ink}
+\pdfbookmark[0]{The spectral gap of the von Mises--Fisher diffusion}{start}
+{\fontsize{24}{28}\selectfont\bfseries The spectral gap of the\\[1pt]von Mises--Fisher diffusion\par}
+{\large\color{sea}A proposed proof of Conjecture A.1 of Degond, Frouvelle and Liu\par}
+{\normalsize\bfseries Robin Gounder and Samuel Schmidt\par}
+\vspace{5pt}
+\begingroup\small
+\textbf{Abstract.}
+The first positive eigenvalue of the weighted Laplacian on a sphere can come from axial or transverse fluctuations. We compare these two eigenvalues by expressing both as ground energies on a sphere of two more dimensions. Reflection and strict concavity select the transverse branch in ambient dimension at least three. A sign argument for its ground state gives strict increase of the gap with concentration, including on the circle. An explicit comparison function yields a lower bound that captures the first two terms of the large-concentration asymptotic.\par
+\endgroup
+\vspace{4pt}
+\head{1}{The gap and its eigenspace}
+Let $n\ge2$ and let $\sigma$ be uniform probability measure on the unit sphere $S^{n-1}$. Write $x=\omega_1$ for the first coordinate and $p=1-x^2$. For $\kappa\ge0$ define
+\[
+ d\mu_\kappa^{(n)}=Z_{n,\kappa}^{-1}e^{\kappa x}\,d\sigma,\qquad
+ L_\kappa=-\Delta_{S^{n-1}}-\kappa\nabla x\cdot\nabla .
+\]
+The gap $\Lambda_n(\kappa)$ is the first positive eigenvalue of $L_\kappa$ in this measure. Equivalently, it is the largest constant such that
+\[
+ \Lambda_n(\kappa)\operatorname{Var}_{\mu_\kappa^{(n)}}(f)
+ \le \int_{S^{n-1}}|\nabla f|^2\,d\mu_\kappa^{(n)}.
+\]
+
+\thm{Theorem 1.}The map $\kappa\mapsto\Lambda_n(\kappa)$ increases strictly on $[0,\infty)$ and $\Lambda_n(0)=n-1$. If $n\ge3$ and $\kappa>0$, the gap eigenspace has dimension $n-1$. For a single smooth function $g>0$ on $[-1,1]$ it is
+\[
+ \operatorname{span}\{\omega_j g(\omega_1)\mid 2\le j\le n\}.
+\]
+On the circle the axial and transverse minima coincide and the gap has multiplicity two. For $n\ge3$ we have
+\begin{equation}
+ \max\left\{n-1,\ \kappa+\frac{n-3}{2}\right\}
+ \le\Lambda_n(\kappa)\le n-1+\kappa\,\mathbb E_{\mu_\kappa^{(n+2)}}x .
+ \label{eq:bounds}
+\end{equation}
+In particular $\Lambda_n(\kappa)=\kappa+(n-3)/2+o(1)$ as $\kappa\to\infty$ for fixed $n\ge3$.
+
+\minor{Relation to the conjecture}
+Degond, Frouvelle and Liu \refA\ reduce the gap to two branches in Proposition A.1 and identify the coincidence on the circle. Their Conjecture A.1 asks which branch wins for $n\ge3$ and whether the gap increases with concentration. The theorem selects case (ii) and gives a strict derivative estimate for every $\kappa>0$. Related lower bounds are discussed in Section 4.
+\newpage
+\head{2}{Two ground states on the same sphere}
+For an axial function $f(x)$ in ambient dimension $d$, the operator is
+\[
+ D_d f=-p f''+[(d-1)x-\kappa p]f'.
+\]
+Here and below the axial operator has the smooth sphere realization. This convention fixes the behavior at both endpoints. In ambient dimension $n+2$ define
+\[
+ A_c=D_{n+2}+n-1+c\kappa x,\qquad c=1,2.
+\]
+Let $\lambda_c$ denote its lowest eigenvalue. Indeed, add the same potential to the full tilted Laplacian on $S^{n+1}$. Compact elliptic theory gives a simple lowest eigenvalue with a smooth, strictly positive eigenfunction. By simplicity it is invariant under every rotation fixing the axis. Such a function is smooth in $x$ through both endpoints, since in local coordinates at either pole a smooth radial function is smooth in the squared radius.
+
+\minor{The transverse minimum is $\lambda_1$}
+For $j\ge2$ the product rule and $\nabla\omega_j\cdot\nabla x=-x\omega_j$ give
+\begin{equation}
+ L_\kappa(\omega_j g(x))=\omega_j A_1g(x).
+ \label{eq:trans}
+\end{equation}
+Conditional on $x$, the mean of $\omega_j^2$ is $p/(n-1)$. This factor changes the weight $p^{(n-3)/2}e^{\kappa x}$ to a constant multiple of the axial weight in dimension $n+2$. Thus the positive ground profile realizes the degree-one minimum. Conversely, smooth degree-one eigenfunctions have smooth profiles after the coordinate factor is removed, by the radial description at the poles applied to the odd component.
+
+For $n\ge3$, separate the harmonics on $S^{n-2}$ as in \refA. At polar angle $\theta$, degree $m$ contributes $m(m+n-3)/\sin^2\theta$ to the radial energy. For $m\ge2$ the form domain lies in the degree-one domain and this potential exceeds the degree-one potential by at least $m(m+n-3)-(n-2)>0$. For $n=2$ the two sectors are even and odd in $\theta$. Every smooth odd eigenfunction is $\sin\theta$ times a smooth function of $\cos\theta$.
+
+\minor{The first nonconstant axial eigenvalue is $\lambda_2$}
+Differentiation gives the second dimension shift,
+\begin{equation}
+ (D_nf)'=D_{n+2}f'+(n-1+2\kappa x)f'=A_2 f'. \label{eq:ax}
+\end{equation}
+Every nonconstant axial eigenfunction therefore has eigenvalue at least $\lambda_2$. Conversely, take a primitive $f$ in $x$ of the positive ground profile of $A_2$. Then $D_nf-\lambda_2 f$ is constant. If $\lambda_2=0$, integration against the invariant law forces this constant to vanish, contradicting nonconstancy by the energy identity. Adding a constant to $f$ now gives an axial eigenfunction at $\lambda_2$. Its eigenspace is simple by injectivity of differentiation on a positive eigenspace.
+
+Consequently $\Lambda_n=\min(\lambda_1,\lambda_2)$. The shift puts both candidates on the same space, with only the coefficient of $x$ left to compare.
+\newpage
+\head{3}{Branch selection and strict monotonicity}
+Multiplication by $e^{\kappa x/2}$ carries the tilted space to the unweighted space up to a constant normalization. Conjugating the two operators and subtracting $n-1$ gives
+\begin{equation}
+ H(a)=-\Delta_{S^{n+1}}+\frac{\kappa^2}{4}p-a\kappa x,\qquad
+ a_1=\frac{n-1}{2},\qquad a_2=\frac{n-3}{2}.
+ \label{eq:sch}
+\end{equation}
+Thus $\lambda_c=n-1+E(a_c)$, where $E$ is the ground energy of $H$ at fixed $\kappa$.
+
+\minor{Reflection and strict concavity}
+Reflection in $x=0$ makes $E$ even. The infimum of the affine Rayleigh quotients is concave in $a$. For $\kappa>0$ the concavity is strict. Indeed, equality at a proper convex combination of two distinct parameters would force its normalized ground vector to minimize both endpoint quotients. Subtracting the two eigenvalue equations would make $x$ constant wherever that vector is nonzero. The vector is strictly positive on the whole sphere.
+
+For $n\ge3$ we have $-a_1<a_2<a_1$, so $E(a_2)>E(a_1)$. For $n=2$ the two parameters are opposites. This proves the eigenspace assertions and permits us to use $\Lambda_n=\lambda_1$ in all dimensions under consideration.
+
+\minor{A sign for the transverse profile}
+Fix $\kappa>0$. Put $w=p^{(n-1)/2}e^{\kappa x}$, $\nu=\lambda_1-(n-1)$ and let $g$ be the positive ground profile of $A_1$. Its equation in divergence form is
+\begin{equation}
+ (pwg')'=(\kappa x-\nu)wg. \label{eq:flux}
+\end{equation}
+Smoothness gives zero flux at both ends. Hence $\nu/\kappa$ is the mean of $x$ under the density proportional to $wg$, strictly between $-1$ and $1$. Up to this mean, integrate \eqref{eq:flux} from the left endpoint. Beyond it, integrate backwards from the right. Both expressions give $pwg'<0$ throughout the open interval.
+
+\minor{Differentiating the energy}
+Write $\langle\cdot\rangle$ for expectation under the density proportional to $wg^2$. Integrating $(pwg^2)'$ and using $g'<0$ yields
+\[
+ (n+1)\langle x\rangle=\kappa\langle p\rangle+2\langle p g'/g\rangle
+ <\kappa\langle p\rangle .
+\]
+In \eqref{eq:sch} the perturbing potential is smooth in $\kappa$ in the uniform norm. The positive normalized ground vector varies continuously in $L^2$ by simplicity and isolation of the eigenvalue. Testing the Rayleigh quotients at two nearby parameters on each other's ground vectors therefore gives the derivative as the mean of the potential derivative. Its probability measure has axial density proportional to $wg^2$. We obtain
+\begin{equation}
+ \Lambda_n'(\kappa)=\frac{\kappa}{2}\langle p\rangle
+ -\frac{n-1}{2}\langle x\rangle
+ >\frac{\kappa}{n+1}\langle p\rangle>0. \label{eq:deriv}
+\end{equation}
+Continuity at zero and the ordinary sphere gap $n-1$ complete the monotonicity proof.
+\newpage
+\head{4}{Bounds and verification}
+\minor{A comparison at the maximum}
+For $n\ge3$ take $v=(1+x)^{-1}$ away from the south pole. Direct substitution gives
+\[
+ \frac{A_1v}{v}=\kappa+\frac{n-3}{1+x}.
+\]
+The ratio $h=g/v=(1+x)g$ extends smoothly to the sphere. Its positive maximum is away from the south pole, so $v$ is smooth near that point. There $\nabla h=0$ and $\Delta h\le0$, even if the maximum occurs at the north pole. Applying the product rule to $g=vh$ shows $\lambda_1\ge A_1v/v$ at the maximum. This gives the second lower bound in \eqref{eq:bounds} without assuming that $v$ lies in the form domain. The other lower bound follows from monotonicity.
+
+The constant trial function for $A_1$ gives the upper bound. In the tilted law in dimension $n+2$, the variable $s=\kappa(1-x)$ has density proportional to
+\[
+ e^{-s}s^{(n-1)/2}(2-s/\kappa)^{(n-1)/2}\,\mathbf 1_{[0,2\kappa]}(s).
+\]
+Dominated convergence in its first and zeroth moments gives $\mathbb E s\to(n+1)/2$. The upper bound thus agrees with the linear lower bound up to $o(1)$, proving Theorem 1.\hfill$\square$
+
+\minor{Scope and related work}
+For the unit quaternion sphere, \eqref{eq:bounds} gives $\Lambda_4(\kappa)\ge\max\{3,\kappa+1/2\}$. This is a one-particle statement. A uniform gap for an interacting gauge field would require further estimates. Eriksson [2,3] studies related single-link problems and the lower bound by the untilted sphere gap. Our argument compares the two branches and orders arbitrary concentrations. We make no priority claim.
+
+\minor{What the companion files check}
+The Lean 4 file \code{TiltGap.lean} checks seven algebraic steps. The first three verify the coefficient identities in \eqref{eq:ax}, \eqref{eq:trans} and \eqref{eq:sch}. The next three derive branch ordering, the flux sign and a positive derivative bound from stated hypotheses. The last checks the comparison function. The spectral reductions, strict concavity, integration and perturbation arguments remain analytic proofs on paper.
+
+The script \code{tilt109.py} compares the original axial spectrum with the shifted transverse spectrum at 97 concentrations in each of 14 dimensions. At $n=4$ and $\kappa=100$ the computed gap is $100.50637835$. These finite truncations provide a numerical check without certified error bounds. The manuscript and companion files were prepared with OpenAI Codex and have not undergone independent peer review.
+
+\minor{References}
+\begingroup\small
+\hypertarget{refA}{[1]}\enspace P. Degond, A. Frouvelle and J.-G. Liu. \href{https://doi.org/10.1007/s00332-012-9157-y}{\textit{Macroscopic limits and phase transition in a system of self-propelled particles}}. J. Nonlinear Sci. \textbf{23} (2013), 427--456. See \href{https://sites.math.duke.edu/~jliu/pdf/Degond_Frouvelle_Liu_JNS_2013.pdf\#page=27}{Appendix A, p.~453}.
+
+[2]\enspace L. Eriksson. \href{https://airr.science/papers/ARR-2026-5P1FFB1NXD9KZSD7/versions/v1/}{\textit{All-Dimension Barta Sturm-Liouville Spectral Gaps on $S^n(1)$\ldots}} AIRR, ARR-2026-5P1FFB1NXD9KZSD7, v1 (2026), Theorem 2.1.
+
+[3]\enspace L. Eriksson. \href{https://airr.science/papers/ARR-2026-07B3DXCRZ48VHA9G/versions/v1/}{\textit{All-kappa SUSY-Darboux/Barta SU(2) Staple Spectral Gaps\ldots}} AIRR, ARR-2026-07B3DXCRZ48VHA9G, v1 (2026).
+\par\endgroup
+\end{document}

@@ -1,0 +1,13 @@
+Lean (version 4.34.1, x86_64-w64-windows-gnu, commit 5045d0056413266e57c625dcd7c365b10e377c52, Release)
+Mathlib d13f23b723b8a846827a245b89c10fc7d3f11612
+TiltGap.lean SHA256 99BBC9CA27FED9A9E67BCEC567669EFE5AABB494EF1C0801CBA41C5E5C3D92F8
+Checked using Lean with LEAN_PATH set to the pinned Mathlib build and its dependencies.
+Exit status 0
+
+'TiltGap.derivative' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TiltGap.transverse' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TiltGap.conjugate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TiltGap.compare' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TiltGap.flux' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TiltGap.increasing' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TiltGap.test' depends on axioms: [propext, Classical.choice, Quot.sound]
